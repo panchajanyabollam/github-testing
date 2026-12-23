@@ -1,0 +1,11 @@
+name: My first workflow
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello from GitHub Actions"
+      - run: date
+      - run: expr 5 + 3
