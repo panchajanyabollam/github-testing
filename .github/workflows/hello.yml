@@ -1,11 +1,16 @@
-name: My first workflow
-on:
-  push:
-  workflow_dispatch:
+name: Look inside the server
+on: [push, workflow_dispatch]
 jobs:
-  say-hello:
+  first:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello from GitHub Actions"
-      - run: date
-      - run: expr 5 + 3
+      - run: ls
+      - uses: actions/checkout@v4
+      - run: ls
+      - run: echo "hi" > note.txt
+      - run: cat note.txt
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - run: cat note.txt
